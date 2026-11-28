@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star✦Surf✦Net</title>
+<link rel="icon" type="image/x-icon" href="/photos/favicon.png">
+<link href="mystyle.css" rel="stylesheet">
+<style>
+    body{
+
+        --body-bg-image: url('photos/yuki.jpg');
+        background-size: cover;
+        background: var(--body-bg-image) no-repeat center fixed;
+        background-size: cover;
+        /* colors */
+        --green: #425c66;
+        --green2: #f2c5ae;
+        --cream: #f7ddba;
+
+    }
+    .centeredstuff{
+      display: flex;
+      justify-content: center;
+      max-width: 920px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 5%;
+    }
+    .music-window {
+      display: block;
+      margin: 0 auto;
+      width: fit-content;
+      position: relative;
+    }
+    .centerimg {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: auto;
+        margin-bottom: auto;
+        width: 100%;
+    }
+      .album-grid {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 8px 4px 2px;
+      }
+      .album-card {
+        width: 220px;
+        text-align: center;
+      }
+      .album-link {
+        display: block;
+        cursor: pointer;
+      }
+      .album-fade {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+      }
+      .album-fade img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border: 1px black solid;
+        box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.35);
+        background: #fff;
+        transition: opacity 0.35s ease;
+      }
+      .album-fade .album-back {
+        opacity: 0;
+      }
+      .album-card:hover .album-front {
+        opacity: 0;
+      }
+      .album-card:hover .album-back {
+        opacity: 1;
+      }
+      .album-cover {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        display: block;
+        border: 1px black solid;
+        box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.35);
+        background: #fff;
+      }
+      .album-title {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.2;
+      }
+      .albums-heading {
+        margin: 0 0 10px;
+        text-align: center;
+        font-size: 18px;
+      }
+      .home-link-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 40px;
+        margin-top: 28px;
+      }
+      .home-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+      }
+</style>
+
+<body>
+
+
+<!--My links-->
+<div id="navbar-container"></div>
+<script src="loadNavbar.js"></script>
+
+
+<div class = "centeredstuff">
+  <!-- CENTER BOX -->
+  <div> 
+    <span class="winbody music-window" style="margin: 3px; top: 0px;">
+      <span class="winbar">
+        <span id="buttx" onmousedown="this.style.backgroundImage='url(photos/buttpress_x.png)'"
+          onmouseup="this.style.backgroundImage='url(photos/butt_x.png)'">  
+        </span>
+        <p>
+        <img src="photos/internet_ico.png" style="margin-left: 2px; margin-top: 2px;">
+        Star✦Surf✦Net
+        </p>
+      </span>
+        <div style="height: auto; margin: 8px; min-width: 520px;">
+          <div class = "wincontent">
+              <p class="albums-heading" style = "font-size: 32px;">check out my albums!</p>
+              <div class="album-grid">
+                <div class="album-card">
+                  <a class="album-link" href="https://starfruitsurfrider.bandcamp.com/music" target="_blank" rel="noopener noreferrer">
+                    <img class="album-cover" src="photos/inclinations.jpg" alt="Inclinations album cover">
+                  </a>
+                  <p class="album-title">Inclinations (2025)</p>
+                </div>
+                <div class="album-card">
+                  <a class="album-link" href="https://starfruitsurfrider.bandcamp.com/music" target="_blank" rel="noopener noreferrer">
+                    <div class="album-fade">
+                      <img class="album-cover album-front" src="photos/pastels.jpg" alt="Pastels album cover">
+                      <img class="album-cover album-back" src="photos/back.jpg" alt="Back cover for Pastels album">
+                    </div>
+                  </a>
+                  <p class="album-title">Pastels (2026)</p>
+                </div>
+              </div>
+              <!-- go back home link-->
+              <div class="home-link-wrap">
+                  <a id= "home" class="home-link" href="index.html">
+                      <img src="photos/warning.png" style="display: inline; margin: 1px; position: relative; ">
+                      <p style="font-size: 14px; display: inline;">I want to go back home!</p>
+                  </a>
+              </div>  
+            </div>
+          </div>
+        </div>
+      </div>
+    </span>
+  </div>
+</div>
+
+<!--my links-->
+<div id="accounts-container"></div>
+<script src="loadAccounts.js"></script>
+
+<!--just a draggable image box-->
+<div id = "container">
+  <div id = "drag4" style = "display: inline-block; position: absolute; top: 40%; left: -5%;">
+    <div id = "drag4header"> 
+      <span class="winbody" style="display: inline-block; top: 220px; margin-left: 150px; margin-top: 150px; float: right;">
+        <span class="winbar">
+          <span id="buttx" onmousedown="this.style.backgroundImage='url(photos/buttpress_x.png)'"
+            onmouseup="this.style.backgroundImage='url(photos/butt_x.png)'">  
+          </span>
+          <p>
+          <img src="photos/agent.png" style="position: relative; top: 2px; left: 2px; margin-right: 2px;">
+            Flipper's Guitar
+          </p>
+        </span>
+          <div style="height: auto; margin: 0px;">
+            <div class = "wincontent">
+              <img src="photos/flippersguitar.jpg" style="width: 150px; border: 1px black solid; display: block; margin: auto;">
+            </div>
+          </div>
+        </div>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!--just a draggable image box-->
+<div id = "container">
+  <div id = "drag3" style = "display: inline-block; position: absolute; top: -15%; left: 82%;">
+    <div id = "drag3header"> 
+      <span class="winbody" style="display: inline-block; top: 220px; margin-left: 150px; margin-top: 150px; float: right;">
+        <span class="winbar">
+          <span id="buttx" onmousedown="this.style.backgroundImage='url(photos/buttpress_x.png)'"
+            onmouseup="this.style.backgroundImage='url(photos/butt_x.png)'">  
+          </span>
+          <p>
+          <img src="photos/cards.png" style="position: relative; top: 2px; left: 2px; margin-right: 2px;">
+            Meiko 
+          </p>
+        </span>
+          <div style="height: auto; margin: 0px;">
+            <div class = "wincontent">
+              <img src="photos/solanin.jpg" style="width: 100px; border: 1px black solid; display: block; margin: auto;">
+            </div>
+          </div>
+        </div>
+      </span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
+<script>
+//Make the DIV element draggagle:
+dragElement(document.getElementById("drag3"));  
+dragElement(document.getElementById("drag4"));
+
+function dragElement(elmnt) {
+  var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+  if (document.getElementById(elmnt.id + "header")) {
+    /* if present, the header is where you move the DIV from:*/
+    document.getElementById(elmnt.id + "header").onmousedown = dragMouseDown;
+  } else {
+    /* otherwise, move the DIV from anywhere inside the DIV:*/
+    elmnt.onmousedown = dragMouseDown;
+  }
+
+  function dragMouseDown(e) {
+    e = e || window.event;
+    e.preventDefault();
+    // get the mouse cursor position at startup:
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    document.onmouseup = closeDragElement;
+    // call a function whenever the cursor moves:
+    document.onmousemove = elementDrag;
+  }
+
+  function elementDrag(e) {
+    e = e || window.event;
+    e.preventDefault();
+    // calculate the new cursor position:
+    pos1 = pos3 - e.clientX;
+    pos2 = pos4 - e.clientY;
+    pos3 = e.clientX;
+    pos4 = e.clientY;
+    // set the element's new position:
+    elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+    elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+  }
+
+  function closeDragElement() {
+    /* stop moving when mouse button is released:*/
+    document.onmouseup = null;
+    document.onmousemove = null;
+  }
+}
+
+var coll = document.getElementsByClassName("collapsible");
+var i;
+
+for (i = 0; i < coll.length; i++) {
+  coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display === "block") {
+      content.style.display = "none";
+    } else {
+      content.style.display = "block";
+    }
+  });
+}
+
+</script>
