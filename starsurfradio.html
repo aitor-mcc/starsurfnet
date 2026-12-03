@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star✦Surf✦Net</title>
+<link rel="icon" type="image/x-icon" href="/photos/favicon.png">
+<style>
+  .container{
+    width: 100%;
+    height: 100%;
+    position: absolute; top: 0; left: 0;
+  }
+  .centeredstuff{
+      max-width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      margin-top: 5%;
+  }
+  .centerimg {
+    display: block;
+    margin: auto;
+    width: 50%;
+  }
+  .radio-window {
+    display: inline-block;
+    overflow: hidden;
+    margin: 3px;
+    padding: 3px;
+  }
+  .radio-window #app {
+    width: 280px;
+    height: 45vh;
+    position: relative;
+    zoom: 1.5;
+  }
+</style>
+
+<body>
+<link href="mystyle.css" rel="stylesheet">
+
+<!--My links-->
+<div id="navbar-container"></div>
+<script src="loadNavbar.js"></script>
+
+<div class = "centeredstuff">
+  <!-- CENTER BOX -->
+  <div> 
+    <div class="winbody radio-window" style = "padding: 3px;">
+      <div class="winbar" style = "margin: 3px;">
+        <span id="buttx" onmousedown="this.style.backgroundImage='url(photos/buttpress_x.png)'"
+          onmouseup="this.style.backgroundImage='url(photos/butt_x.png)'">  
+        </span>
+      </div>
+        <div id="app" style = "margin: 5px;">
+        <!-- Webamp will render as a child of this div -->
+        </div>
+        <script type="module">
+        import Webamp from "https://unpkg.com/webamp@^2";
+        const webamp = new Webamp({
+            initialSkin: {
+            // Change this path to your new directory
+                url: './webAmpskin/Yunaofffx.wsz'
+            },
+            /**
+            * Here we list three tracks. Note that the `metaData` fields and
+            * duration are required to populate the playlist.  If any of those
+            * fields are omitted, Webamp will download at least part of each file
+            * on initial page load in order to determine the missing information.
+            */
+            initialTracks: [
+            {
+                metaData: {
+                artist: "DJ Mike Llama",
+                title: "Llama Whippin' Intro",
+                },
+                // NOTE: Your audio file must be served from the same domain as your HTML
+                // file, or served with permissive CORS HTTP headers:
+                // https://docs.webamp.org/docs/guides/cors
+                url: "https://cdn.jsdelivr.net/gh/captbaritone/webamp@43434d82cfe0e37286dbbe0666072dc3190a83bc/mp3/llama-2.91.mp3",
+                duration: 5.322286,
+            },
+            {
+                metaData: {
+                title: "Heroines",
+                artist: "Diablo Swing Orchestra",
+                },
+                // NOTE: Your audio file must be served from the same domain as your HTML
+                // file, or served with permissive CORS HTTP headers:
+                // https://docs.webamp.org/docs/guides/cors
+                url: "https://raw.githubusercontent.com/captbaritone/webamp-music/4b556fbf/Diablo_Swing_Orchestra_-_01_-_Heroines.mp3",
+                duration: 322.612245,
+            },
+            {
+                metaData: {
+                title: "We Are Going To Eclecfunk Your Ass",
+                artist: "Eclectek",
+                },
+                // NOTE: Your audio file must be served from the same domain as your HTML
+                // file, or served with permissive CORS HTTP headers:
+                // https://docs.webamp.org/docs/guides/cors
+                url: "https://raw.githubusercontent.com/captbaritone/webamp-music/4b556fbf/Eclectek_-_02_-_We_Are_Going_To_Eclecfunk_Your_Ass.mp3",
+                duration: 190.093061,
+            },
+            ],
+        });
+
+        // Returns a promise indicating when it's done loading.
+        webamp.renderInto(document.getElementById("app"));
+        </script>
+      </div>
+    </div>
+</div> 
+
+
+<!--my links-->
+<div id="accounts-container"></div>
+<script src="loadAccounts.js"></script>

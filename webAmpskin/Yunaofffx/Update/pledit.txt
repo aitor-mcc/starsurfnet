@@ -1,0 +1,8 @@
+[Text]
+Normal=#1D1E4E
+Current=#FFFFFF
+NormalBG=#72A0CA
+SelectedBG=#1F8AEC
+mbFG=#72A0CA
+mbBG=#1D1E4E
+Font=Arial
