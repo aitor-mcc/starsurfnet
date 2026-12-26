@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star✦Surf✦Archive</title>
+<link rel="icon" type="image/x-icon" href="/photos/favicon.png">
+
+<body>
+<link href="archive.css" rel="stylesheet">
+
+<h>StarSurfArchive</h>
+<p>hi welcome to the archive</p>
+<ul id="archive-files"></ul>
+</body>
+
+<script>
+  async function loadArchiveFiles() {
+    const list = document.getElementById("archive-files");
+    list.textContent = "Loading…";
+
+    try {
+      const response = await fetch("http://localhost:8080/");
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+      }
+
+      const files = await response.json();
+      list.replaceChildren();
+
+      for (const file of files) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        const img = document.createElement("img");
+        link.href = file.path;
+        link.textContent = file.name;
+        img.src = file.imgPath;
+        item.append(link, ` — ${file.description ?? ""}`, img);
+        list.appendChild(item);
+      }
+    } catch (error) {
+      list.textContent = "Could not load archive files.";
+      console.error(error);
+    }
+  }
+
+  loadArchiveFiles();
+</script>
